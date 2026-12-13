@@ -1,9 +1,10 @@
 <a class="now-playing" data-now-playing hidden></a>
 
 <script>
-	const link = document.querySelector<HTMLAnchorElement>('[data-now-playing]');
+	document.addEventListener('astro:page-load', () => {
+		const link = document.querySelector<HTMLAnchorElement>('[data-now-playing]');
+		if (!link) return;
 
-	if (link) {
 		fetch('/api/spotify.json')
 			.then((resp) => (resp.ok ? resp.json() : null))
 			.then((player) => {
@@ -13,7 +14,7 @@
 				link.hidden = false;
 			})
 			.catch(() => {});
-	}
+	});
 </script>
 
 <style>

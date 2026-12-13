@@ -61,12 +61,14 @@ const currentPath = Astro.url.pathname.split('/')[1];
 </header>
 
 <script>
-	const header = document.querySelector<HTMLElement>('[data-site-header]');
-	const button = header?.querySelector('button');
+	document.addEventListener('astro:page-load', () => {
+		const header = document.querySelector<HTMLElement>('[data-site-header]');
+		const button = header?.querySelector('button');
 
-	button?.addEventListener('click', () => {
-		const open = header!.classList.toggle('dropdownOpen');
-		button.setAttribute('aria-expanded', String(open));
+		button?.addEventListener('click', () => {
+			const open = header!.classList.toggle('dropdownOpen');
+			button.setAttribute('aria-expanded', String(open));
+		});
 	});
 </script>
 
