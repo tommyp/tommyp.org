@@ -18,7 +18,6 @@
 		"@astrojs/check": "^0.9.12",
 		"@astrojs/netlify": "^8.2.11",
 		"@astrojs/rss": "^4.0.19",
-		"@astrojs/svelte": "^9.1.2",
 		"@astrojs/ts-plugin": "^1.10.12",
 		"@resvg/resvg-js": "^2.6.2",
 		"astro": "^7.4.5",
@@ -28,7 +27,6 @@
 		"open-props": "^1.7.23",
 		"sanitize-html": "^2.18.0",
 		"sass": "^1.105.1",
-		"svelte": "^5.57.2",
 		"typescript": "^6.0.3"
 	},
 	"devDependencies": {
@@ -36,7 +34,6 @@
 		"@types/sanitize-html": "^2.16.2",
 		"prettier": "3.9.10",
 		"prettier-plugin-astro": "^1.1.1",
-		"prettier-plugin-svelte": "^4.1.1",
 		"vitest": "^5.0.3"
 	}
 }

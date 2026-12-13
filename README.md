@@ -1,38 +1,49 @@
-# create-svelte
+# tommyp.org
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte).
+There are many websites, this one is mine.
 
-## Creating a project
+Built with [Astro](https://astro.build), hosted on [Netlify](https://www.netlify.com).
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Setup
 
-```bash
-# create a new project in the current directory
-npm create svelte@latest
-
-# create a new project in my-app
-npm create svelte@latest my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Needs Node and pnpm at the versions in `.tool-versions`.
 
 ```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+pnpm install
+pnpm dev
 ```
 
-## Building
+`make dev` runs `netlify dev` instead, which serves the Netlify function locally too.
 
-To create a production version of your app:
+The Spotify "Now playing" footer needs these in `.env`:
+
+```
+CLIENT_ID=
+CLIENT_SECRET=
+REFRESH_TOKEN=
+```
+
+## Writing
 
 ```bash
-npm run build
+./scripts/new.sh "Post title"
 ```
 
-You can preview the production build with `npm run preview`.
+Creates a post with empty frontmatter in `src/content/blog/`, dated tomorrow.
 
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+## Scripts
+
+| Command        | Does                                     |
+| -------------- | ---------------------------------------- |
+| `pnpm dev`     | Dev server                               |
+| `pnpm build`   | Type check (`astro check`), tests, build |
+| `pnpm preview` | Serve the built site                     |
+| `pnpm test`    | Vitest in watch mode                     |
+
+## Layout
+
+- `src/content/blog/`: posts, as Markdown
+- `src/pages/`: routes, the RSS feed and generated Open Graph images
+- `src/pages/api/spotify.json.ts`: the only on-demand route, rendered by a Netlify function
+- `src/lib/`: post helpers and the Spotify client
+- `src/components/`, `src/layouts/`: Astro components, with a little vanilla JS for the mobile nav and Now playing
