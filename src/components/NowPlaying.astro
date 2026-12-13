@@ -1,0 +1,48 @@
+<a class="now-playing" data-now-playing hidden></a>
+
+<script>
+	const link = document.querySelector<HTMLAnchorElement>('[data-now-playing]');
+
+	if (link) {
+		fetch('/api/spotify.json')
+			.then((resp) => (resp.ok ? resp.json() : null))
+			.then((player) => {
+				if (!player?.isPlaying) return;
+				link.href = player.songUrl;
+				link.textContent = `Now playing: ${player.title} - ${player.artist}`;
+				link.hidden = false;
+			})
+			.catch(() => {});
+	}
+</script>
+
+<style>
+	.now-playing {
+		--background: var(--button-hover-background-color);
+		--text-color: var(--button-hover-text-color);
+	}
+
+	a {
+		display: block;
+		color: var(--text-color);
+		text-decoration: none;
+		border-bottom: 1px solid var(--text-color);
+		padding: 0.5rem;
+	}
+
+	a[hidden] {
+		display: none;
+	}
+
+	a:hover {
+		background: var(--text-color);
+		color: var(--background-color);
+	}
+
+	@media (min-width: 992px) {
+		.now-playing {
+			border: 0;
+			border-left: 1px solid var(--text-color);
+		}
+	}
+</style>

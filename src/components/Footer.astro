@@ -1,5 +1,5 @@
 ---
-import NowPlaying from './NowPlaying.svelte';
+import NowPlaying from './NowPlaying.astro';
 
 const links = [
 	{
@@ -28,7 +28,7 @@ const links = [
 <footer>
 	<div class="text">
 		<p class="tagline">Tommy Palmer built this site.</p>
-		<NowPlaying client:idle />
+		<NowPlaying />
 	</div>
 	<ul>
 		{links.map((link) => (
