@@ -157,8 +157,18 @@ const currentPath = Astro.url.pathname.split('/')[1];
 
 	header.dropdownOpen nav {
 		background-color: rgba(0, 0, 0, 0.5);
-		height: 100vh;
+		height: 100dvh;
 		transition: all 0.05s ease-in-out;
+	}
+
+	@media (max-width: 575.98px) {
+		header.dropdownOpen {
+			position: fixed;
+		}
+
+		:global(html):has(header.dropdownOpen) {
+			overflow: hidden;
+		}
 	}
 
 	@media (min-width: 576px) {
