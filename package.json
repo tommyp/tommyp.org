@@ -16,24 +16,24 @@
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.12",
-		"@astrojs/netlify": "^8.2.11",
-		"@astrojs/rss": "^4.0.19",
-		"@astrojs/ts-plugin": "^1.10.12",
+		"@astrojs/netlify": "^8.2.15",
+		"@astrojs/rss": "^4.0.20",
+		"@astrojs/ts-plugin": "^1.11.1",
 		"@resvg/resvg-js": "^2.6.2",
-		"astro": "^7.4.5",
-		"astro-og-canvas": "^0.13.2",
+		"astro": "^7.5.1",
+		"astro-og-canvas": "^0.13.3",
 		"canvaskit-wasm": "^0.42.0",
-		"markdown-it": "^15.0.2",
+		"markdown-it": "^15.0.3",
 		"open-props": "^1.7.23",
-		"sanitize-html": "^2.18.0",
-		"sass": "^1.105.1",
+		"sanitize-html": "^2.18.2",
+		"sass": "^1.109.0",
 		"typescript": "^6.0.3"
 	},
 	"devDependencies": {
 		"@types/markdown-it": "^14.2.0",
 		"@types/sanitize-html": "^2.16.2",
-		"prettier": "3.9.10",
-		"prettier-plugin-astro": "^1.1.1",
-		"vitest": "^5.0.3"
+		"prettier": "3.10.2",
+		"prettier-plugin-astro": "^1.1.2",
+		"vitest": "^5.1.2"
 	}
 }
