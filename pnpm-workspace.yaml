@@ -16,4 +16,4 @@ packageExtensions:
       '@emnapi/runtime': 1.11.3
 
 patchedDependencies:
-  '@netlify/edge-functions-dev@2.0.3': patches/@netlify__edge-functions-dev@2.0.3.patch
+  '@netlify/edge-functions-dev@2.0.12': patches/@netlify__edge-functions-dev@2.0.12.patch
